@@ -25,6 +25,8 @@ library(tinytex)
 clean_data <- read_csv(here("data", "clean_data.csv"))
 ```
 
+# Unemployment Rate among Highly-Educated Immigrant Women by the Country of Destination
+
 ## Introduction
 
 People with a university degree are often expected to secure stable positions in the labour market, yet a degree does not guarantee the same outcome for everyone. For immigrants in particular, it remains an open question whether educational credentials can be successfully transferred and recognised after migration. In this data story, I focus on tertiary-educated women and ask: **Does tertiary education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?**
