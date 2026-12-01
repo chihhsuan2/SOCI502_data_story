@@ -1,6 +1,12 @@
 ---
 title: "Unemployment Rate among Highly-Educated Immigrant Women by the Country of Destination"
-format: pdf
+format:
+  pdf:
+    geometry:
+      - top=20mm
+      - bottom=20mm
+      - left=25mm
+      - right=25mm
 editor: visual
 author: "Chih-Hsuan Chang"
 execute:
@@ -177,6 +183,8 @@ ggplot(plot_NF_data, aes(x = `native-born`, y = `foreign-born`, colour = region)
   )
 
 ```
+
+\newpage
 
 To further explore the different patterns among countries, I divided the countries into two regional groups: North America, Oceania, Western and Northern Europe (shown in light blue), and Latin America, Southern and Eastern Europe (shown in pink). This division broadly distinguishes countries with longer histories as immigration destinations (the former) from those that have become destinations more recently or remain primarily countries of emigration (the latter).
 
