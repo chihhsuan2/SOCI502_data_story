@@ -7,6 +7,8 @@ execute:
   echo: false
   warning: false
   message: false
+nocite: |
+  @oecddata, @oecd2023methods
 ---
 
 ```{r}
@@ -23,9 +25,13 @@ library(tinytex)
 clean_data <- read_csv(here("data", "clean_data.csv"))
 ```
 
+## Introduction
+
 People with a university degree are often expected to secure stable positions in the labour market, yet a degree does not guarantee the same outcome for everyone. For immigrants in particular, it remains an open question whether educational credentials can be successfully transferred and recognised after migration. In this data story, I focus on tertiary-educated women and ask: **Does tertiary education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?**
 
 To explore this question, I use 2023 OECD data on unemployment rates by sex, age group, educational attainment and place of birth \[\@oecddata\]. I compare the unemployment rates of native-born and foreign-born tertiary-educated women within each country, and group countries into regions to examine whether the size of the gap follows a regional pattern.
+
+## Findings
 
 Graph 1 shows that among tertiary-educated women aged 25–64, there is no country in which foreign-born women have a lower unemployment rate than native-born women. Every country lies above the diagonal line. This suggests that foreign-born women may face a weaker position in the labor market than native-born women, and that tertiary education may not fully eliminate this disadvantage. Overall, North America and Oceania show broadly similar patterns, while the situation within Europe varies considerably. Unemployment rates are generally lower in Western Europe and higher in Southern Europe.
 
@@ -163,8 +169,10 @@ ggplot(gap_table, aes(x = gap_pp, y = reorder(country, gap_pp), fill = region_gr
   )
 ```
 
+## Conclusion
+
 Overall, among women with the same higher level of education, foreign-born women are disadvantaged in the labor market and have higher unemployment rates than native-born women. This disadvantage also varies by age. While native-born women have lower unemployment rates in older age groups, the rates of foreign-born women do not decline in the same way, especially in Southern Europe. Across countries, traditional immigration countries in North America and Oceania generally show lower unemployment rates for immigrant women and smaller gaps, which may suggest more favorable labor market conditions for them. In contrast, the patterns across European countries are more varied, with immigrant women in Southern Europe facing the most difficult conditions.
 
 This study offers a preliminary exploration of these patterns, and further research is needed to explain them, particularly the differences within Europe. It also has several limitations. First, unemployment rates are missing for some countries because the OECD does not publish values for groups whose samples fall below its reliability or confidentiality thresholds \[\@oecd2023methods\]. This mainly affects foreign-born women in countries with small immigrant populations, such as several Eastern European countries. As a result, the countries included in the comparisons tend to have larger foreign-born populations, and fewer countries can be compared in the older age groups. Second, each observation represents a group rather than an individual, so the results cannot be used to infer any individual woman's chances of finding a job, and the age comparisons refer to different groups of women rather than the same women over time. Finally, the unemployment rate captures only one aspect of labor market outcomes: it does not show whether immigrant women work in jobs that match their qualifications, nor does it reveal their countries of origin or where they obtained their degrees.
 
-本文初步探析了不同年齡層高教育移民女性的失業率在不同國家的差距，需要未來的近一步研究才能給出更完整的說明，乃至於瞭解歐洲內部的差異如何形成。此外，本研究也有其限制。在原始資料中，部分國家的失業率是缺失值。To explain the distribution of missing values, I reviewed the OECD’s methodological notes \[\@oecd2023methods\]. The OECD applies two criteria when deciding whether to publish a value: a reliability threshold and a confidentiality threshold. Based on these rules, it is possible that countries such as Bulgaria, Hungary, Poland, Romania, the Slovak Republic, Slovenia, Mexico and Costa Rica did not publish unemployment rates for foreign-born women because the number of foreign-born women in their samples was too small to meet the threshold. Similarly, because Luxembourg has only a small population, its overall survey sample is likely to be small, so groups of both native-born and foreign-born women may fall below the threshold. 我在繪製圖表的時候，only combinations with values for both native-born and foreign-born women are kept when comparing the two groups. countries with no data for foreign-born women do not appear in the comparative graphs. 因此，一來，本研究缺少許多東歐國家的資料，無法對照東歐跟南歐國家的差異。其二，The countries included in the analysis are more likely to be those with larger foreign-born populations. Therefore, the descriptive results of this study may not generalize well to countries with smaller immigrant populations. In addition, fewer countries can be compared in the older age groups.
+## Reference
