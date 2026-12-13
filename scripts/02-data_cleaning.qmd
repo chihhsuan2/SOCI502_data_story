@@ -165,7 +165,7 @@ region_names <- c(
   "Chile" = "Latin America", "Colombia" = "Latin America",
   "Costa Rica" = "Latin America", "Mexico" = "Latin America",
   "Australia" = "Oceania", "New Zealand" = "Oceania",
-  "Austria" = "Eastern Europe", "Belgium" = "Western Europe",
+  "Austria" = "Western Europe", "Belgium" = "Western Europe",
   "France" = "Western Europe", "Germany" = "Western Europe",
   "Ireland" = "Western Europe", "Luxembourg" = "Western Europe",
   "Netherlands" = "Western Europe", "Switzerland" = "Western Europe",
@@ -214,5 +214,5 @@ clean_data |>
 ```
 
 ```{r}
-write_csv(clean_data, here("data", "cleaned_data.csv"))
+write_csv(clean_data, here("data", "clean_data.csv"))
 ```
