@@ -71,11 +71,11 @@ region_colours <- scale_colour_manual(
 )
 ```
 
-# Introduction
+## Introduction
 
 People with a university degree are often expected to secure stable positions in the labor market, yet a degree does not guarantee the same outcome for everyone. For immigrants in particular, it remains an open question whether educational credentials can be successfully transferred and recognized after migration. In this data story, I focus on tertiary-educated women and ask: **Does high education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?**
 
-# Data
+## Data
 
 To explore this question, I use 2023 OECD data on unemployment rates by sex, age group, educational attainment and place of birth [@oecddata]. I compare the unemployment rates of native-born and foreign-born tertiary-educated women within each country, and group countries into regions to examine whether the size of the gap follows a regional pattern. The [raw data](https://github.com/chihhsuan2/SOCI502_data_story/blob/main/data/raw_data_1027.csv) were cleaned in a [separate script](https://github.com/chihhsuan2/SOCI502_data_story/blob/main/scripts/02-data_cleaning.qmd), and the resulting [cleaned data](https://github.com/chihhsuan2/SOCI502_data_story/blob/main/data/clean_data.csv) are used for the analysis below. All files are available in the [project repository](https://github.com/chihhsuan2/SOCI502_data_story).
 
@@ -87,7 +87,7 @@ It is possible that countries such as Bulgaria, Hungary, Poland, Romania, the Sl
 
 Because any imputed values would not reflect data actually published by the OECD, this study does not impute missing values. For all other countries with missing values, only combinations with values for both native-born and foreign-born women are kept when comparing the two groups. As a result, countries with no data for foreign-born women do not appear in the comparative graphs.
 
-# Findings
+## Findings
 
 Graph 1 shows that among tertiary-educated women aged 25–64, there is no country in which foreign-born women have a lower unemployment rate than native-born women. Every country lies above the diagonal line. This suggests that foreign-born women may face a weaker position in the labor market than native-born women, and that tertiary education may not fully eliminate this disadvantage. North America and Oceania show broadly similar patterns, while the situation within Europe varies considerably. Unemployment rates are generally lower in Western Europe and higher in Southern Europe.
 
@@ -96,6 +96,9 @@ The countries in North America, Oceania and Western Europe, commonly regarded as
 Southern European and Eastern European countries generally have higher unemployment rates for both groups, reflecting overall weaker labor market conditions. Spain shows the largest gap, with the unemployment rate of foreign-born women about 7 percentage points higher than that of native-born women. Eastern European countries show more mixed patterns. Native-born women in the Baltic states have moderate unemployment rates, but the gaps between the two groups are relatively large. Czechia, in contrast, is an exception, as both groups of women have low unemployment rates.
 
 ```{r}
+#| fig-align: center
+#| fig-height: 3.8
+
 base_25_64 <-
   clean_data |>
   filter(country != "Luxembourg")
@@ -135,18 +138,23 @@ ggplot(plot_NF_all_data, aes(x = `native-born`, y = `foreign-born`, colour = reg
   theme_minimal() +
   theme(
     legend.position = "bottom",
-    plot.title = element_text(hjust = 0.5),
-    plot.caption = element_text(hjust = 0.5)
+    plot.title = element_text(hjust = 0.5, size = 11),
+    legend.margin = margin(0, 0, 0, 0),
+    legend.box.margin = margin(-8, 0, 0, 0),
+    legend.spacing.y = unit(0, "pt"),
+    legend.key.height = unit(10, "pt"),
+    legend.text = element_text(size = 8),
+    plot.caption = element_text(size = 8, hjust = 0.5, margin = margin(t = 2)),
+    plot.margin = margin(5, 5, 5, 5)
   )
 ```
-
 Looking across age groups, graph 2 shows that native-born tertiary-educated women have lower unemployment rates at older ages. However, the unemployment rates of foreign-born women do not decline to the same extent. This pattern is particularly evident in Southern European countries. In Spain, for example, the unemployment rate of native-born women aged 55–64 is lower than that of those aged 25–34, whereas the unemployment rate of foreign-born women is actually higher in the older age group. In other words, tertiary-educated foreign-born women in Southern European countries appear to face greater difficulties, especially at older ages. This may be because educational credentials are harder to have recognized for older immigrants, or because these immigrants may have arrived later in life and face barriers such as language difficulties.
 
 ```{r}
 #| echo: false
 #| fig-align: center
 #| fig-width: 6.5
-#| fig-height: 9
+#| fig-height: 8.5
 
 # 區域配色（Graph 1 和 Graph 2 共用）
 region_colours <- scale_colour_manual(values = c(
@@ -176,7 +184,7 @@ plot_NF_data <-
 ggplot(plot_NF_data, aes(x = `native-born`, y = `foreign-born`, colour = region)) +
   geom_abline(slope = 1, intercept = 0, colour = "grey") +
   geom_point() +
-  facet_wrap(~ age, ncol = 1)+
+  facet_wrap(~ age, ncol = 1) +
   labs(
     title = "Graph2: Unemployment rates of native-born and foreign-born\ntertiary-educated women by age",
     x = "Unemployment rates of Native-born (%)",
@@ -190,10 +198,15 @@ ggplot(plot_NF_data, aes(x = `native-born`, y = `foreign-born`, colour = region)
   theme_minimal() +
   theme(
     legend.position = "bottom",
-    plot.title = element_text(hjust = 0.5),
-    plot.caption = element_text(hjust = 0.5)
+    plot.title = element_text(hjust = 0.5, size = 11),
+    legend.margin = margin(0, 0, 0, 0),
+    legend.box.margin = margin(-8, 0, 0, 0),
+    legend.spacing.y = unit(0, "pt"),
+    legend.key.height = unit(10, "pt"),
+    legend.text = element_text(size = 8),
+    plot.caption = element_text(size = 8, hjust = 0.5, margin = margin(t = 2)),
+    plot.margin = margin(5, 5, 5, 5)
   )
-
 ```
 
 \newpage
@@ -208,7 +221,7 @@ Here, rather than a contrast between early and late immigration countries, the c
 #| echo: false
 #| fig-align: center
 #| fig-width: 6.5
-#| fig-height: 7
+#| fig-height: 6.5
 
 gap_table <-
   plot_NF_all_data |>
@@ -231,7 +244,7 @@ ggplot(gap_table, aes(x = gap_pp, y = reorder(country, gap_pp), fill = region_gr
   scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
   guides(fill = guide_legend(nrow = 2)) +
   labs(
-    title = "Graph3: Gap in unemployment rates between foreign-born\nand native-born tertiary-educated women aged 25–64",
+    title = "Graph3: Gap in unemployment rates between foreign-born\nand native-born tertiary-educated women aged 25-64",
     x = "Foreign-born minus native-born (percentage points)",
     y = NULL,
     fill = NULL
@@ -248,10 +261,10 @@ ggplot(gap_table, aes(x = gap_pp, y = reorder(country, gap_pp), fill = region_gr
   )
 ```
 
-# Conclusion
+## Conclusion
 
 Among women with the same higher level of education, foreign-born women are disadvantaged in the labor market and have higher unemployment rates than native-born women. This disadvantage also varies by age. While native-born women have lower unemployment rates in older age groups, the rates of foreign-born women do not decline in the same way, especially in Southern Europe. Across countries, traditional immigration countries in North America and Oceania generally show lower unemployment rates for immigrant women and smaller gaps, which may suggest more favorable labor market conditions for them. In contrast, the patterns across European countries are more varied, with immigrant women in Southern Europe facing the most difficult conditions.
 
 This study offers a preliminary exploration of these patterns, and further research is needed to explain them, particularly the differences within Europe. It also has several limitations. First, unemployment rates are missing for some countries because the OECD does not publish values for groups whose samples fall below its reliability or confidentiality thresholds [@oecd2023methods]. This mainly affects foreign-born women in countries with small immigrant populations, such as several Eastern European countries. As a result, the countries included in the comparisons tend to have larger foreign-born populations, and fewer countries can be compared in the older age groups. Second, each observation represents a group rather than an individual, so the results cannot be used to infer any individual woman's chances of finding a job. The age comparisons refer to different groups of women rather than the same women over time. Finally, the unemployment rate captures only one aspect of labor market outcomes. It does not show whether immigrant women work in jobs that match their qualifications, nor does it reveal their countries of origin or where they obtained their degrees.
 
-# Reference
+## Reference
