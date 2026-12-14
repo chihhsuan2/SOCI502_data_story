@@ -73,7 +73,17 @@ region_colours <- scale_colour_manual(
 
 People with a university degree are often expected to secure stable positions in the labor market, yet a degree does not guarantee the same outcome for everyone. For immigrants in particular, it remains an open question whether educational credentials can be successfully transferred and recognized after migration. In this data story, I focus on tertiary-educated women and ask: **Does high education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?**
 
-To explore this question, I use 2023 OECD data on unemployment rates by sex, age group, and educational attainment [@oecddata]. I compare the unemployment rates of native-born and foreign-born tertiary-educated women within each country, and group countries into regions to examine whether the size of the gap follows a regional pattern.
+# Data
+
+To explore this question, I use 2023 OECD data on unemployment rates by sex, age group, and educational attainment [@oecddata]. I compare the unemployment rates of native-born and foreign-born tertiary-educated women within each country, and group countries into regions to examine whether the size of the gap follows a regional pattern. The data were cleaned in a separate script, which is available in the [project repository](https://github.com/chihhsuan2/SOCI502_data_story/blob/main/scripts/02-data_cleaning.qmd).
+
+The missing values in the dataset shows the following pattern: 1) Luxembourg, Norway, and Romania have no data for either native-born or foreign-born highly-educated women. 2) Bulgaria, Hungary, Mexico, the Slovak Republic, and Slovenia have complete data for native-born women but no data for foreign-born women. 3) Costa Rica and Poland likewise have no data for foreign-born women, and their native-born data are also missing for the 45–54 and 55–64 age groups. 4) Some countries have only scattered missing values, mostly for foreign-born women in the older age groups.
+
+To explain the distribution of missing values, I reviewed the OECD’s methodological notes \[@oecd2023methods\]. The OECD applies two criteria when deciding whether to publish a value: a reliability threshold and a confidentiality threshold. Under the reliability threshold, if the denominator of an indicator contains fewer than 30 respondents, the value is either not published or flagged as having reduced reliability. Under the confidentiality threshold, if the numerator contains fewer than three respondents, the value may be withheld for confidentiality reasons.
+
+It is possible that countries such as Bulgaria, Hungary, Poland, Romania, the Slovak Republic, Slovenia, Mexico and Costa Rica did not publish unemployment rates for foreign-born women because the number of foreign-born women in their samples was too small to meet the threshold. Similarly, because Luxembourg has a small population, its overall survey sample is likely to be small, so groups of both native-born and foreign-born women may fall below the threshold.
+
+Because any imputed values would not reflect data actually published by the OECD, this study does not impute missing values. For all other countries with missing values, only combinations with values for both native-born and foreign-born women are kept when comparing the two groups. As a result, countries with no data for foreign-born women do not appear in the comparative graphs.
 
 # Findings
 
