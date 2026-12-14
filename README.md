@@ -1,6 +1,6 @@
 # Unemployment of Tertiary-Educated Immigrant Women in OECD Countries
 
-A short, reproducible data story for **SOCI 502** at the University of British Columbia. It asks whether tertiary education protects foreign-born women from unemployment to the same extent as native-born women, and how this gap varies across countries.
+A reproducible data story for **SOCI 502** at the University of British Columbia. It asks whether tertiary education protects foreign-born women from unemployment to the same extent as native-born women, and how this gap varies across countries.
 
 **Author:** Chih-Hsuan Chang
 
