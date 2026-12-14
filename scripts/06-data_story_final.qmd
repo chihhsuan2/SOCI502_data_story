@@ -154,7 +154,7 @@ Looking across age groups, graph 2 shows that native-born tertiary-educated wome
 #| echo: false
 #| fig-align: center
 #| fig-width: 6.5
-#| fig-height: 8.5
+#| fig-height: 10
 
 # 區域配色（Graph 1 和 Graph 2 共用）
 region_colours <- scale_colour_manual(values = c(
