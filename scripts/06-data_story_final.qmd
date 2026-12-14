@@ -3,8 +3,8 @@ title: "Unemployment Rate among Highly-Educated Immigrant Women by the Country o
 format:
   pdf:
     geometry:
-      - top=20mm
-      - bottom=20mm
+      - top=25mm
+      - bottom=25mm
       - left=25mm
       - right=25mm
 editor: visual
@@ -14,6 +14,8 @@ execute:
   warning: false
   message: false
 bibliography: ../references.bib
+nocite: |
+  @*
 ---
 
 ```{r}
@@ -89,7 +91,7 @@ Because any imputed values would not reflect data actually published by the OECD
 
 Graph 1 shows that among tertiary-educated women aged 25–64, there is no country in which foreign-born women have a lower unemployment rate than native-born women. Every country lies above the diagonal line. This suggests that foreign-born women may face a weaker position in the labor market than native-born women, and that tertiary education may not fully eliminate this disadvantage. North America and Oceania show broadly similar patterns, while the situation within Europe varies considerably. Unemployment rates are generally lower in Western Europe and higher in Southern Europe.
 
-The countries in North America, Oceania and Western Europe, commonly regarded as having large immigrant populations, cluster on the left side of the graph. Australia, New Zealand, and the United States show the smallest differences between foreign-born and native-born women. However, Canada, Sweden and France lie much further from the diagonal line, indicating a larger gap between the two groups. In Canada, for example, the unemployment rate of foreign-born women is roughly double that of native-born women. This may suggest that even in countries with large immigrant populations, foreign-born women may still face greater challenges in the labor market.
+The countries in North America, Oceania and Western Europe, commonly regarded as having large immigrant populations [@castles2023citizenship], cluster on the left side of the graph. Australia, New Zealand, and the United States show the smallest differences between foreign-born and native-born women. However, Canada, Sweden and France lie much further from the diagonal line, indicating a larger gap between the two groups. In Canada, for example, the unemployment rate of foreign-born women is roughly double that of native-born women. This may suggest that even in countries with large immigrant populations, foreign-born women may still face greater challenges in the labor market.
 
 Southern European and Eastern European countries generally have higher unemployment rates for both groups, reflecting overall weaker labor market conditions. Spain shows the largest gap, with the unemployment rate of foreign-born women about 7 percentage points higher than that of native-born women. Eastern European countries show more mixed patterns. Native-born women in the Baltic states have moderate unemployment rates, but the gaps between the two groups are relatively large. Czechia, in contrast, is an exception, as both groups of women have low unemployment rates.
 
@@ -196,7 +198,7 @@ ggplot(plot_NF_data, aes(x = `native-born`, y = `foreign-born`, colour = region)
 
 \newpage
 
-To further explore the different patterns among countries, I divided the countries into two regional groups: North America, Oceania, Western and Northern Europe (shown in light blue), and Latin America, Southern and Eastern Europe (shown in pink). This division broadly distinguishes countries with longer histories as immigration destinations (the former) from those that have become destinations more recently or remain primarily countries of emigration (the latter).
+To further explore the different patterns among countries, I divided the countries into two regional groups: North America, Oceania, Western and Northern Europe (shown in light blue), and Latin America, Southern and Eastern Europe (shown in pink). This division broadly distinguishes countries with longer histories as immigration destinations (the former) from those that have become destinations more recently or remain primarily countries of emigration (the latter) [@castles2023citizenship].
 
 Graph 3 shows more clearly the gap between the unemployment rates of foreign-born and native-born women in each country, namely, the vertical distance between each point and the diagonal line in Graph 1. As shown in Graph 3, the rankings of the two regional groups are somewhat intermixed, but overall, the light blue countries tend to have smaller gaps. However, there is also considerable variation within each group. Notably, the three countries with the smallest gaps, Australia, the United States and New Zealand, are all non-European countries, and Canada also has a smaller gap than most European countries. By contrast, several Western and Northern European countries in the light blue group have gaps as large as those in Southern and Eastern Europe. These results may show that, beyond whether a country is a traditional immigration destination, we may also consider the differences between Europe and other regions, that is, whether conditions in Europe lead to a different pattern.
 
