@@ -71,7 +71,7 @@ Does high education protect foreign-born women from unemployment to the same ext
 
 ### Missing values
 
-The OECD does not publish values for groups below its reliability or confidentiality thresholds (OECD, 2023, *Education at a Glance 2023 Sources, Methodologies and Technical Notes*). Missing values are not imputed; comparisons keep only combinations with values for both native-born and foreign-born women.
+The OECD does not publish values for groups below its reliability or confidentiality thresholds. Missing values are not imputed; comparisons keep only combinations with values for both native-born and foreign-born women.
 
 ---
 
