@@ -27,7 +27,7 @@ All file paths use the [`here`](https://here.r-lib.org/) package, so the documen
 
 ## Research Question
 
-> Does tertiary education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?
+Does high education protect foreign-born women from unemployment to the same extent as native-born women, and how does this gap vary across countries?
 
 **Main finding:** In every country with available data, tertiary-educated foreign-born women aged 25–64 have higher unemployment rates than native-born women. The gap is smallest in Australia, the United States and New Zealand, and generally larger in European countries.
 
