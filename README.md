@@ -47,13 +47,13 @@ All file paths use the [`here`](https://here.r-lib.org/) package, so the documen
 | **Accessed** | October 2026 |
 
 
-
 ### Files in `data/`
 
 | File | Description |
 |---|---|
 | `raw_data_1027.csv` | Raw download from the OECD Data Explorer (codes only, 50+ columns). Includes foreign-born adults split by age at arrival. |
 | `clean_data.csv` | Cleaned data produced by `scripts/02-data_cleaning.qmd`. One row per country × sex × age group × education × birthplace. |
+
 
 ### Variables in `clean_data.csv`
 
@@ -66,6 +66,7 @@ All file paths use the [`here`](https://here.r-lib.org/) package, so the documen
 | `birth` | character | `native-born`, `foreign-born` |
 | `unemp_rate` | numeric | Unemployment rate in %; `NA` where the OECD did not publish a value |
 | `region` | character | North America, Latin America, Oceania, Western Europe, Northern Europe, Southern Europe, Eastern Europe |
+
 
 ### Missing values
 
