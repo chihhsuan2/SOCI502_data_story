@@ -229,7 +229,7 @@ clean_data |>
 ```
 
 ```{r}
-write_csv(clean_data, here("data", "cleaned_data.csv"))
+write_csv(clean_data, here("data", "clean_data.csv"))
 ```
 
 ## PART III: EDA
